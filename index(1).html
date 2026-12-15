@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#527da3">
+  <title>Telegram Simulator — Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Меню">☰</button>
+      <div class="top-title"><span id="topTitle">Чаты</span><small>SIMULATOR · DEMO</small></div>
+      <button class="icon-btn" id="searchBtn" aria-label="Поиск">⌕</button>
+    </header>
+
+    <main>
+      <section id="chatsView" class="view active">
+        <div class="search-wrap"><input id="chatSearch" placeholder="Поиск" autocomplete="off"></div>
+        <div id="chatList" class="chat-list"></div>
+      </section>
+
+      <section id="profileView" class="view">
+        <div class="profile-cover"></div>
+        <div class="profile-main">
+          <div class="profile-head">
+            <div class="avatar big" id="profileAvatar">R</div>
+            <div class="profile-actions">
+              <button class="round-btn" id="editProfileBtn">✎</button>
+              <span class="premium">★ PREMIUM DEMO</span>
+            </div>
+          </div>
+          <h1 id="profileName">Ryodan</h1>
+          <div class="muted" id="profileHandle">@ryodan_demo</div>
+          <p class="bio" id="profileBio">Мой виртуальный профиль в TG Simulator.</p>
+          <div class="stats"><div><b id="giftCount">3</b><span>Подарки</span></div><div><b>128</b><span>Контакты</span></div><div><b>DEMO</b><span>Статус</span></div></div>
+          <div class="section-title">Коллекционные подарки <button class="text-btn" id="addGiftBtn">＋ Добавить</button></div>
+          <div id="giftGrid" class="gift-grid"></div>
+          <p class="disclaimer">Все подарки и данные здесь виртуальные. Они не добавляются в настоящий Telegram-аккаунт и не являются реальными NFT.</p>
+        </div>
+      </section>
+
+      <section id="chatView" class="view chat-screen">
+        <div class="chat-head"><button class="text-btn" id="backBtn">‹ Назад</button><div class="chat-person"><div class="avatar" id="chatAvatar">A</div><div><b id="chatName">Алекс</b><small>был(а) недавно</small></div></div><span>⋮</span></div>
+        <div class="demo-banner">ДЕМО-ЧАТ · сообщения вымышленные</div>
+        <div class="messages" id="messages"></div>
+        <form id="messageForm" class="composer"><input id="messageInput" placeholder="Сообщение" autocomplete="off"><button>➤</button></form>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-view="chatsView"><span>▤</span>Чаты</button>
+      <button class="nav-item" data-view="profileView"><span>♙</span>Профиль</button>
+    </nav>
+  </div>
+
+  <div class="modal hidden" id="editModal">
+    <form class="modal-card" id="profileForm">
+      <div class="modal-title">Редактировать профиль</div>
+      <label>Имя<input id="nameInput" maxlength="32" required></label>
+      <label>Юзернейм<input id="handleInput" maxlength="32" placeholder="username"></label>
+      <label>О себе<textarea id="bioInput" maxlength="120" rows="3"></textarea></label>
+      <label>Буква аватара<input id="avatarInput" maxlength="2"></label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="editModal">Отмена</button><button class="primary">Сохранить</button></div>
+    </form>
+  </div>
+
+  <div class="modal hidden" id="giftModal">
+    <form class="modal-card" id="giftForm">
+      <div class="modal-title">Добавить виртуальный подарок</div>
+      <label>Название<input id="giftName" maxlength="36" placeholder="Например, Plush Pepe" required></label>
+      <label>Эмодзи или символ<input id="giftEmoji" maxlength="4" value="🎁"></label>
+      <label>Подпись<input id="giftNote" maxlength="50" placeholder="Коллекционный подарок"></label>
+      <p class="hint">Можно добавить любой предмет для оформления демо-профиля. Это не настоящий NFT.</p>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="giftModal">Отмена</button><button class="primary">Добавить</button></div>
+    </form>
+  </div>
+
+  <div class="drawer hidden" id="drawer">
+    <div class="drawer-card">
+      <div class="drawer-brand"><div class="avatar">T</div><div><b>Telegram Simulator</b><small>Независимый демо-проект</small></div></div>
+      <button data-drawer="chatsView">▤　Все чаты</button>
+      <button data-drawer="profileView">♙　Мой профиль</button>
+      <div class="drawer-note">Это самостоятельный симулятор. Он не читает ваши настоящие переписки, контакты или данные аккаунта.</div>
+      <button id="closeDrawer" class="secondary wide">Закрыть</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
